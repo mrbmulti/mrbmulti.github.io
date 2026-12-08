@@ -1,21 +1,23 @@
 {
   "files": [
     ".nojekyll",
-    "ai.png",
+    "ai.webp",
     "bmulti.m4a",
-    "cpc_reef.png",
-    "emjoy_the_ride.png",
-    "icon-128.png",
-    "icon-16.png",
-    "icon-32.png",
-    "icon-48.png",
+    "cpc-reef.webp",
+    "emjoy-the-ride.webp",
+    "favicon.ico",
+    "icon-128.webp",
+    "icon-16.webp",
+    "icon-32.webp",
+    "icon-48.webp",
     "index.html",
-    "logo.png",
-    "me.png",
-    "messy_truth.png",
-    "Museum of Artificial Intelligence _landscape.png",
-    "Museum of Artificial Intelligence_portrait.png",
-    "portfolio-index.html",
-    "trumpocene.png"
+    "index.webp",
+    "logo.webp",
+    "me.webp",
+    "messy-truth.webp",
+    "museum-of-artificial-intelligence-landscape.webp",
+    "museum-of-artificial-intelligence-portrait.webp",
+    "Thumbs.db",
+    "trumpocene.webp"
   ]
 }
