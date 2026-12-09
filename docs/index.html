@@ -148,7 +148,7 @@ if(tg.length){
 </div>
 <time class="date" datetime="2026-12-09">2026-12-09</time>
 <div class="card-details">
-<a class="index-poster" href="https://mrbmulti.github.io/america_and_the_privatisation_of_regulatory_responsibility/logo.png" data-zoom data-title="America and the Privatisation of Regulatory Responsibility" data-page="https://mrbmulti.github.io/america_and_the_privatisation_of_regulatory_responsibility/index.html" aria-label="Enlarge America and the Privatisation of Regulatory Responsibility" style="display:block;width:78px;min-width:78px;height:110px;max-width:78px;padding:2px;overflow:hidden;flex:0 0 78px;border:1px solid rgba(127,127,127,.4);border-radius:4px;box-sizing:border-box;"><img src="https://mrbmulti.github.io/america_and_the_privatisation_of_regulatory_responsibility/index.webp" alt="America and the Privatisation of Regulatory Responsibility" loading="lazy" style="display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:210/297;"></a>
+<a class="index-poster" href="https://mrbmulti.github.io/america_and_the_privatisation_of_regulatory_responsibility/americas_deregulation_infographic.webp" data-zoom data-title="America and the Privatisation of Regulatory Responsibility" data-page="https://mrbmulti.github.io/america_and_the_privatisation_of_regulatory_responsibility/index.html" aria-label="Enlarge America and the Privatisation of Regulatory Responsibility" style="display:block;width:78px;min-width:78px;height:110px;max-width:78px;padding:2px;overflow:hidden;flex:0 0 78px;border:1px solid rgba(127,127,127,.4);border-radius:4px;box-sizing:border-box;"><img src="https://mrbmulti.github.io/america_and_the_privatisation_of_regulatory_responsibility/index.webp" alt="America and the Privatisation of Regulatory Responsibility" loading="lazy" style="display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:210/297;"></a>
 </div>
 <div class="author"></div></article>
 <article class="card" data-cat="Utilities" data-date="2026-11-29" data-search="the great artificial intelligence delusion utilities ">
@@ -167,6 +167,7 @@ if(tg.length){
 <time class="date" datetime="2026-11-29">2026-11-29</time>
 <div class="card-details">
 <a class="index-poster" href="https://mrbmulti.github.io/artificial_intelligence_and_the_failure_of_social_acceptability/index.webp" data-zoom data-title="Artificial Intelligence and the Failure of Social Acceptability" data-page="https://mrbmulti.github.io/artificial_intelligence_and_the_failure_of_social_acceptability/artificial_intelligence_and_the_failure_of_social_acceptability.html" aria-label="Enlarge Artificial Intelligence and the Failure of Social Acceptability" style="display:block;width:78px;min-width:78px;height:110px;max-width:78px;padding:2px;overflow:hidden;flex:0 0 78px;border:1px solid rgba(127,127,127,.4);border-radius:4px;box-sizing:border-box;"><img src="https://mrbmulti.github.io/artificial_intelligence_and_the_failure_of_social_acceptability/index.webp" alt="Artificial Intelligence and the Failure of Social Acceptability" loading="lazy" style="display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:210/297;"></a>
+<ul class="features"><li><a class="feature" href="https://mrbmulti.github.io/artificial_intelligence_and_the_failure_of_social_acceptability/shattered_ai_truth_poster.png" data-zoom data-title="Artificial Intelligence and the Failure of Social Acceptability" data-page="https://mrbmulti.github.io/artificial_intelligence_and_the_failure_of_social_acceptability/artificial_intelligence_and_the_failure_of_social_acceptability.html">Poster 2</a></li></ul>
 </div>
 <div class="author"></div></article>
 <article class="card" data-cat="Utilities" data-date="2026-11-29" data-search="the blunderbuss analogy utilities ">
@@ -358,6 +359,9 @@ wrap.append(thumb,link);});})();
 .cz-bar button:hover,.cz-bar a:hover,.cz-bar button:focus-visible{background:var(--cz-accent,var(--accent,var(--link,rgba(77,163,255,.35))))}
 .cz-stage{flex:1 1 auto;position:relative;overflow:hidden;touch-action:none;cursor:zoom-in}
 .cz-stage.zoomed{cursor:grab}
+.cz-side{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:3rem;height:5rem;font:inherit;font-size:2rem;line-height:1;color:inherit;cursor:pointer;
+ background:rgba(20,20,26,.55);border:1px solid rgba(127,127,127,.5);border-radius:.5rem}
+.cz-side.l{left:.5rem}.cz-side.r{right:.5rem}
 .cz-stage img{position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;max-width:100%;max-height:100%;user-select:none;-webkit-user-drag:none;
  box-shadow:0 8px 40px rgba(0,0,0,.55);background:rgba(127,127,127,.15)}
 @media (prefers-color-scheme: light){
@@ -369,7 +373,7 @@ wrap.append(thumb,link);});})();
 (function () {
   if (window.__cpcZoom) { return; }
   window.__cpcZoom = true;
-  var root, stage, img, label, original, pagelink, prevBtn, nextBtn;
+  var root, stage, img, label, original, pagelink, prevBtn, nextBtn, sideL, sideR, start = null;
   var links = [], at = 0, scale = 1, tx = 0, ty = 0, opener = null, savedOverflow = '';
   var pointers = {}, pinch = 0, moved = false;
 
@@ -411,12 +415,12 @@ wrap.append(thumb,link);});})();
     label.textContent = (links.length > 1 ? (at + 1) + ' / ' + links.length + '   ' : '') + name;
     original.href = a.href;
     if (page) { pagelink.href = page; pagelink.style.display = ''; } else { pagelink.style.display = 'none'; }
-    prevBtn.style.display = nextBtn.style.display = links.length > 1 ? '' : 'none';
+    prevBtn.style.display = nextBtn.style.display = sideL.style.display = sideR.style.display = links.length > 1 ? '' : 'none';
     reset();
   }
   function open(a) {
     if (!root) { build(); }
-    var sets = '.posters,.card,.pg-grid', group = a.closest(sets);   // next / prev stay inside the set that was clicked
+    var sets = '.posters,.card,.pst-grid', group = a.closest(sets);   // next / prev stay inside the set that was clicked
     links = Array.prototype.filter.call(document.querySelectorAll('a[data-zoom]'), shown)
       .filter(function (l) { return l.closest(sets) === group; })
       .filter(function (l, i, all) { return l.href === a.href ? l === a : all.findIndex(function (x) { return x.href === l.href; }) === i; });
@@ -469,6 +473,10 @@ wrap.append(thumb,link);});})();
     img = make('img'); img.alt = ''; img.draggable = false;
     stage.appendChild(img);
     root.appendChild(bar); root.appendChild(stage);
+    sideL = make('button', 'cz-side l', '\u2039'); sideR = make('button', 'cz-side r', '\u203A');
+    sideL.type = sideR.type = 'button'; sideL.setAttribute('aria-label', 'Previous'); sideR.setAttribute('aria-label', 'Next');
+    sideL.onclick = function () { show(at - 1); }; sideR.onclick = function () { show(at + 1); };
+    root.appendChild(sideL); root.appendChild(sideR);
     document.body.appendChild(root);
     stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
     stage.addEventListener('dblclick', function (e) { if (scale > 1) { reset(); } else { zoomAt(2.5, e.clientX, e.clientY); } });
@@ -476,6 +484,7 @@ wrap.append(thumb,link);});})();
     stage.addEventListener('pointerdown', function (e) {
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       moved = false;
+      start = Object.keys(pointers).length === 1 ? { x: e.clientX, y: e.clientY } : null;
       if (Object.keys(pointers).length === 2) { pinch = gap(); }
       try { stage.setPointerCapture(e.pointerId); } catch (x) { }
     });
@@ -491,7 +500,14 @@ wrap.append(thumb,link);});})();
       }
       if (scale > 1) { tx += e.clientX - old.x; ty += e.clientY - old.y; paint(); moved = true; }
     });
-    function up(e) { delete pointers[e.pointerId]; pinch = 0; }
+    function up(e) {
+      var begun = start;
+      delete pointers[e.pointerId]; pinch = 0; start = null;
+      if (begun && e.type === 'pointerup' && scale === 1 && links.length > 1) {   // a sideways swipe moves to the next / previous image
+        var dx = e.clientX - begun.x, dy = e.clientY - begun.y;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { moved = true; show(at + (dx < 0 ? 1 : -1)); }
+      }
+    }
     stage.addEventListener('pointerup', up);
     stage.addEventListener('pointercancel', up);
   }
